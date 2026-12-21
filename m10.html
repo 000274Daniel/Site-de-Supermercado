@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Mercearia</title>
+    <link rel="stylesheet" href="Css-e-Js/estilo.css">
+</head>
+<body>
+
+    <input type="checkbox" id="abrir-menu" class="controle-menu" aria-hidden="true">
+    <header class="cabecalho">
+        <table class="tabela-cabecalho">
+            <tr>
+                <td class="celula-menu">
+                    <label for="abrir-menu" class="botao-menu" aria-label="Abrir menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </label>
+                </td>
+                <td class="celula-logo">
+                    <a class="logo" href="index.html" aria-label="Página inicial">
+                        <img class="imagem-logo" src="Imagens/Mascote.png" alt="Logo Amigo do Bolso">
+                    </a>
+                </td>
+                <td class="celula-acoes">
+                    <a href="carrinho-de-compras.html" class="botao-icone" aria-label="Carrinho de compras">
+                        <img class="imagem-icone" src="Imagens/imgcarrinho.png" alt="Carrinho">
+                    </a>
+                    <a href="minha-conta.html" class="botao-icone botao-perfil" aria-label="Perfil do usuário">
+                        <img class="imagem-perfil" src="Imagens/foto.png" alt="Perfil">
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </header>
+    <label for="abrir-menu" class="fundo-escuro" aria-label="Fechar menu"></label>
+    <div class="menu-lateral">
+        <div class="topo-menu">
+            <h2 class="titulo-menu">Amigo do Bolso</h2>
+            <label for="abrir-menu" class="fechar-menu" aria-label="Fechar menu">&times;</label>
+        </div>
+        <div class="corpo-menu">
+            <span class="subtitulo-menu">Departamentos</span>
+            <div class="lista-menu">
+                <a href="index.html" class="item-menu ativo">Melhores Seleções</a>
+                <a href="hortifruti.html" class="item-menu">Hortifrúti</a>
+                <a href="acougue-e-peixaria.html" class="item-menu">Açougue e Peixaria</a>
+                <a href="padaria-e-frios.html" class="item-menu">Padaria e Frios</a>
+                <a href="mercearia.html" class="item-menu">Mercearia</a>
+                <a href="bebidas.html" class="item-menu">Bebidas</a>
+                <a href="limpeza-e-higiene.html" class="item-menu">Limpeza e Higiene</a>
+            </div>
+            <div class="rodape-menu">
+                <a href="minha-conta.html" class="item-menu">Minha conta</a>
+            </div>
+        </div>
+    </div>
+    <main class="conteudo-produto">
+        <table class="tabela-produto">
+            <tr>
+                <td class="celula-imagem" rowspan="4">
+                    <img class="imagem-produto" src="Imagens/m10.jfif" alt=""> 
+                </td>
+                <td class="celula-informacao celula-titulo">
+                    <h1 class="nome-produto">Sal Refinado</h1>
+                </td>
+            </tr>
+            <tr>
+                <td class="celula-informacao celula-preco">
+                    <p class="preco-produto">R$ 5,99 <span class="unidade-produto">/ Pct 1Kg</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="celula-informacao celula-quantidade">
+                    <div class="campo-quantidade">
+                        <label class="texto-quantidade" for="quantidade">Quantidade:</label>
+                        <input class="input-quantidade" type="number" id="quantidade" name="quantidade" min="1" value="1">
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="celula-informacao celula-botao">
+                    <div class="area-botao-carrinho">
+                        <button class="botao-carrinho" type="button">Adicionar ao Carrinho</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </main>
+    <script src="Css-e-Js/carrinho.js"></script>
+</body>
+</html>

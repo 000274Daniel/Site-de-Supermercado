@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo do Bolso | Supermercado</title>
+    <link rel="stylesheet" href="Css-e-Js/amigo-do-bolso.css" type="text/css">
+</head>
+<body>
+    <input type="checkbox" id="abrir-menu" class="controle-menu">
+
+    <header class="cabecalho" id="inicio">
+        <label for="abrir-menu" class="botao-menu" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </label>
+
+        <a  class="marca">
+            <img src="imagens/Mascote.png" alt="Logo Supermercado Amigo do Bolso">
+        </a>
+
+        <div class="acoes">
+            <a class="icone" href="Carrinho-de-Compras.html" aria-label="Carrinho de compras" title="Carrinho">
+                <img src="imagens/imgcarrinho.png" alt="Carrinho">
+            </a>
+            <a class="icone icone-perfil" href="minha-conta.html" aria-label="Minha conta" title="Minha conta">
+                <img src="imagens/foto.png" alt="Minha conta">
+            </a>
+        </div>
+    </header>
+
+    <label for="abrir-menu" class="fundo-escuro" aria-label="Fechar menu"></label>
+
+    <div class="menu-lateral">
+        <div class="topo-menu">
+            <h2 class="titulo-menu">Amigo do Bolso</h2>
+            <label for="abrir-menu" class="fechar-menu" aria-label="Fechar menu">&times;</label>
+        </div>
+
+        <div class="corpo-menu">
+
+            <span class="subtitulo-menu">Departamentos</span>
+
+            <div class="lista-menu">
+                <a href="index.html" class="item-menu ativo">Melhores Seleções</a>
+                <a href="hortifruti.html" class="item-menu">Hortifrúti</a>
+                <a href="acougue-e-peixaria.html" class="item-menu">Açougue e Peixaria</a>
+                <a href="padaria-e-frios.html" class="item-menu">Padaria e Frios</a>
+                <a href="mercearia.html" class="item-menu">Mercearia</a>
+                <a href="bebidas.html" class="item-menu">Bebidas</a>
+                <a href="limpeza-e-higiene.html" class="item-menu">Limpeza e Higiene</a>
+            </div>
+
+            <div class="rodape-menu">
+                <a href="minha-conta.html" class="item-menu">Minha conta</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner">
+        <img src="imagens/banner.jpeg" alt="Banner Supermercado Amigo do Bolso">
+    </div>
+
+    <div class="secao-selecoes" id="produtos">
+        <div class="faixa-titulo">
+            <h1 id="titulo-selecoes">Melhores Seleções</h1>
+        </div>
+        
+        <div class="grade-produtos">
+            <a href="m1.html" class="cartao-produto">
+                <div class="barra-cartao"></div>
+                <div class="area-imagem">
+                    <img src="imagens/m1.jfif" alt="Arroz Branco (5kg)">
+                </div>
+                <div class="info-produto">
+                    <h2 class="nome-produto">Arroz Branco (5kg)</h2>
+                </div>
+            </a>
+        
+            <a href="m2.html" class="cartao-produto">
+                <div class="barra-cartao"></div>
+                <div class="area-imagem">
+                    <img src="imagens/m2.jfif" alt="Feijão Carioca (1kg)">
+                </div>
+                <div class="info-produto">
+                    <h2 class="nome-produto">Feijão Carioca (1kg)</h2>
+                </div>
+            </a>
+        
+            <a href="m4.html" class="cartao-produto">
+                <div class="barra-cartao"></div>
+                <div class="area-imagem">
+                    <img src="imagens/m4.jfif" alt="Café Torrado e Moído Tradicional (500g)">
+                </div>
+                <div class="info-produto">
+                    <h2 class="nome-produto">Café Torrado e Moído Tradicional (500g)</h2>
+                </div>
+            </a>
+        
+            <a href="h2.html" class="cartao-produto">
+                <div class="barra-cartao"></div>
+                <div class="area-imagem">
+                    <img src="imagens/h2.jfif" alt="Banana Prata (kg)">
+                </div>
+                <div class="info-produto">
+                    <h2 class="nome-produto">Banana Prata (kg)</h2>
+                </div>
+            </a>
+        
+            <a href="b7.html" class="cartao-produto">
+                <div class="barra-cartao"></div>
+                <div class="area-imagem">
+                    <img src="imagens/b7.jfif" alt="Leite Integral UHT (1L)">
+                </div>
+                <div class="info-produto">
+                    <h2 class="nome-produto">Leite Integral UHT (1L)</h2>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div id="conta" class="ancora-conta" aria-hidden="true"></div>
+</body>
+</html>

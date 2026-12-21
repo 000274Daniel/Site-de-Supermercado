@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | Amigo do Bolso</title>
+    <link rel="stylesheet" href="Css-e-Js/carrinho.css" type="text/css">
+</head>
+<body>
+    <input type="checkbox" id="abrir-menu" class="controle-menu">
+
+    <header class="cabecalho" id="inicio">
+        <label for="abrir-menu" class="botao-menu" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </label>
+
+        <a href="index.html" class="marca">
+            <img src="imagens/Mascote.png" alt="Logo Supermercado Amigo do Bolso">
+        </a>
+
+        <div class="acoes">
+            <a class="icone" href="carrinho.html" aria-label="Carrinho de compras" title="Carrinho">
+                <img src="imagens/imgcarrinho.png" alt="Carrinho">
+            </a>
+            <a class="icone icone-perfil" href="minha-conta.html" aria-label="Minha conta" title="Minha conta">
+                <img src="imagens/foto.png" alt="Minha conta">
+            </a>
+        </div>
+    </header>
+
+    <label for="abrir-menu" class="fundo-escuro" aria-label="Fechar menu"></label>
+
+    <div class="menu-lateral">
+        <div class="topo-menu">
+            <h2 class="titulo-menu">Amigo do Bolso</h2>
+            <label for="abrir-menu" class="fechar-menu" aria-label="Fechar menu">&times;</label>
+        </div>
+
+        <div class="corpo-menu">
+            <span class="subtitulo-menu">Departamentos</span>
+
+            <div class="lista-menu">
+                <a href="index.html" class="item-menu">Melhores Seleções</a>
+                <a href="hortifruti.html" class="item-menu">Hortifrúti</a>
+                <a href="acougue-e-peixaria.html" class="item-menu">Açougue e Peixaria</a>
+                <a href="padaria-e-frios.html" class="item-menu">Padaria e Frios</a>
+                <a href="mercearia.html" class="item-menu">Mercearia</a>
+                <a href="bebidas.html" class="item-menu">Bebidas</a>
+                <a href="limpeza-e-higiene.html" class="item-menu">Limpeza e Higiene</a>
+            </div>
+
+            <div class="rodape-menu">
+                <a href="imagens/login.html" class="item-menu">Minha conta</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="faixa-titulo">
+        <h1>Carrinho</h1>
+    </div>
+
+    <main class="area-carrinho">
+        <section class="lista-carrinho" id="lista-carrinho"></section>
+
+        <section class="barra-pagamento">
+            <button type="button" class="botao-pagar" onclick="finalizarCompra()">Pagar</button>
+
+            <div class="caixa-total">
+                Valor: R$ <span id="valor-total">0,00</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="Css-e-Js/carrinho.js"></script>
+</body>
+</html>

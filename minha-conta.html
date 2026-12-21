@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta | Amigo do Bolso</title>
+    <link rel="stylesheet" href="Css-e-Js/login.css" type="text/css">
+</head>
+<body>
+    <input type="checkbox" id="abrir-menu" class="controle-menu">
+
+    <header class="cabecalho" id="inicio">
+        <label for="abrir-menu" class="botao-menu" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </label>
+
+        <a href="index.html" class="marca">
+            <img src="Imagens/Mascote.png" alt="Logo Supermercado Amigo do Bolso">
+        </a>
+
+        <div class="acoes">
+            <a class="icone" href="Carrinho-de-Compras.html" aria-label="Carrinho de compras" title="Carrinho">
+                <img src="Imagens/imgcarrinho.png" alt="Carrinho">
+            </a>
+            <a class="icone icone-perfil" href="minha-conta.html" aria-label="Minha conta" title="Minha conta">
+                <img src="Imagens/foto.png" alt="Minha conta">
+            </a>
+        </div>
+    </header>
+
+    <label for="abrir-menu" class="fundo-escuro" aria-label="Fechar menu"></label>
+
+    <div class="menu-lateral">
+        <div class="topo-menu">
+            <h2 class="titulo-menu">Amigo do Bolso</h2>
+            <label for="abrir-menu" class="fechar-menu" aria-label="Fechar menu">&times;</label>
+        </div>
+
+        <div class="corpo-menu">
+            <span class="subtitulo-menu">Departamentos</span>
+
+            <div class="lista-menu">
+                <a href="index.html" class="item-menu">Melhores Seleções</a>
+                <a href="hortifruti.html" class="item-menu">Hortifrúti</a>
+                <a href="acougue-e-peixaria.html" class="item-menu">Açougue e Peixaria</a>
+                <a href="padaria-e-frios.html" class="item-menu">Padaria e Frios</a>
+                <a href="mercearia.html" class="item-menu">Mercearia</a>
+                <a href="bebidas.html" class="item-menu">Bebidas</a>
+                <a href="limpeza-e-higiene.html" class="item-menu">Limpeza e Higiene</a>
+            </div>
+
+            <div class="rodape-menu">
+                <a href="login.html" class="item-menu ativo">Minha conta</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="area-principal">
+        <section class="painel-formulario">
+            <div class="avatar-perfil">
+                <img src="Imagens/foto.png" alt="Foto de perfil">
+            </div>
+
+            <form class="formulario-conta" id="form-cadastro" action="index.html" method="get">
+                <label class="barra-campo" for="nome">
+                    <span>Nome:</span>
+                    <input type="text" id="nome" name="nome" required>
+                </label>
+
+                <label class="barra-campo" for="email">
+                    <span>E-Mail:</span>
+                    <input type="email" id="email" name="email" required>
+                </label>
+
+                <div class="linha-dupla">
+                    <label class="barra-campo campo-nascimento" for="nascimento">
+                        <span>Data de Nascimento:</span>
+                        <input type="date" id="nascimento" name="nascimento" required>
+                    </label>
+
+                    <label class="barra-campo campo-sexo" for="sexo">
+                        <span>Sexo:</span>
+                        <select id="sexo" name="sexo" required>
+                            <option value="" selected></option>
+                            <option value="feminino">Feminino</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="barra-campo" for="telefone">
+                    <span>Telefone:</span>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </label>
+
+                <label class="barra-campo" for="endereco">
+                    <span>Endereço:</span>
+                    <input type="text" id="endereco" name="endereco" required>
+                </label>
+
+                <div class="area-botao">
+                    <button type="submit" class="botao-concluir">Concluir</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const formCadastro = document.getElementById('form-cadastro');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const dadosSalvos = localStorage.getItem('usuario_amigo_do_bolso');
+            if (dadosSalvos) {
+                const usuario = JSON.parse(dadosSalvos);
+                document.getElementById('nome').value = usuario.nome || '';
+                document.getElementById('email').value = usuario.email || '';
+                document.getElementById('nascimento').value = usuario.nascimento || '';
+                document.getElementById('sexo').value = usuario.sexo || '';
+                document.getElementById('telefone').value = usuario.telefone || '';
+                document.getElementById('endereco').value = usuario.endereco || '';
+            }
+        });
+
+        formCadastro.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+
+            const dadosUsuario = {
+                nome: document.getElementById('nome').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                nascimento: document.getElementById('nascimento').value,
+                sexo: document.getElementById('sexo').value,
+                telefone: document.getElementById('telefone').value.trim(),
+                endereco: document.getElementById('endereco').value.trim()
+            };
+
+            localStorage.setItem('usuario_amigo_do_bolso', JSON.stringify(dadosUsuario));
+
+            // Link de destino após clicar em Concluir
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

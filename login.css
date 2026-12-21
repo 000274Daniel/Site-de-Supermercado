@@ -1,0 +1,422 @@
+/* Estilos da página de Login/Conta Amigo do Bolso - Paleta Fria (CSS Puro) */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #ebf2f7;
+    color: #0b2545;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Checkbox oculto para abrir/fechar o menu */
+.controle-menu {
+    display: none;
+}
+
+/* Cabeçalho azul-marinho */
+.cabecalho {
+    width: 100%;
+    min-height: 54px;
+    padding: 5px 14px;
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    align-items: center;
+    gap: 12px;
+    background: #134074;
+    box-shadow: 0 2px 6px rgba(11, 37, 69, 0.22);
+    position: relative;
+    z-index: 10;
+}
+
+.botao-menu {
+    width: 38px;
+    height: 36px;
+    padding: 7px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.botao-menu span {
+    display: block;
+    width: 27px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.marca {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.marca img {
+    display: block;
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+}
+
+.acoes {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icone {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #8ecae6;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.icone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.icone.icone-perfil {
+    padding: 0;
+}
+
+.icone.icone-perfil img {
+    object-fit: cover;
+    transform: scale(1.34);
+}
+
+.icone:hover {
+    transform: scale(1.08);
+    background: #bce3f5;
+}
+
+/* Menu lateral deslizante */
+.fundo-escuro {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 37, 69, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 999;
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    max-width: 82vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f7fbfe;
+    border-right: 1px solid #cfe0ec;
+    box-shadow: 4px 0 16px rgba(11, 37, 69, 0.22);
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    z-index: 1000;
+}
+
+.controle-menu:checked ~ .fundo-escuro {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.controle-menu:checked ~ .menu-lateral {
+    transform: translateX(0);
+}
+
+.topo-menu {
+    min-height: 54px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #134074;
+    color: #ffffff;
+}
+
+.titulo-menu {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fechar-menu {
+    font-size: 28px;
+    line-height: 1;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+}
+
+.corpo-menu {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.subtitulo-menu {
+    padding: 4px 12px 8px;
+    color: #4a6b88;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.lista-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-menu {
+    display: block;
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: #0b2545;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.item-menu:hover {
+    background: #e3eef7;
+}
+
+.item-menu.ativo {
+    background: #cfe3f4;
+    font-weight: 600;
+}
+
+.rodape-menu {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #dce8f2;
+}
+
+/* Área principal do formulário */
+.area-principal {
+    flex: 1;
+    width: 100%;
+    padding: 0 16px 48px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Painel branco centralizado encostado no cabeçalho */
+.painel-formulario {
+    width: 100%;
+    max-width: 640px;
+    padding: 40px 48px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border-left: 1px solid #cfe0ec;
+    border-right: 1px solid #cfe0ec;
+    border-bottom: 1px solid #cfe0ec;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 6px 16px rgba(19, 64, 116, 0.1);
+}
+
+/* Círculo de destaque do perfil */
+.avatar-perfil {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 36px;
+    border-radius: 50%;
+    background: #8ecae6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(11, 37, 69, 0.15);
+}
+
+.avatar-perfil img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.34);
+}
+
+/* Formulário e barras em azul-celeste da paleta */
+.formulario-conta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.barra-campo {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #8ecae6;
+    border-radius: 6px;
+    cursor: text;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.barra-campo:hover {
+    background: #bce3f5;
+}
+
+.barra-campo:focus-within {
+    background: #bce3f5;
+    box-shadow: 0 0 0 2px #1b6b93;
+}
+
+.barra-campo span {
+    color: #0b2545;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.barra-campo input,
+.barra-campo select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #0b2545;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+.barra-campo input::placeholder {
+    color: rgba(11, 37, 69, 0.5);
+}
+
+/* Linha com Data de Nascimento e Sexo lado a lado */
+.linha-dupla {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+}
+
+.campo-nascimento {
+    flex: 1.5;
+}
+
+.campo-sexo {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* Botão Concluir centralizado */
+.area-botao {
+    margin-top: 6px;
+    display: flex;
+    justify-content: center;
+}
+
+.botao-concluir {
+    width: 40%;
+    min-width: 160px;
+    height: 38px;
+    border: none;
+    border-radius: 6px;
+    background: #1b6b93;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-concluir:hover {
+    background: #134074;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(19, 64, 116, 0.22);
+}
+
+.botao-concluir:active {
+    transform: translateY(0);
+}
+
+/* Adaptação para celulares e tablets */
+@media (max-width: 700px) {
+    .cabecalho {
+        min-height: 49px;
+        padding: 4px 8px;
+        gap: 6px;
+    }
+
+    .marca img {
+        height: 38px;
+    }
+
+    .botao-menu {
+        width: 32px;
+    }
+
+    .botao-menu span {
+        width: 23px;
+    }
+
+    .icone {
+        width: 30px;
+        height: 30px;
+    }
+
+    .painel-formulario {
+        padding: 30px 20px 36px;
+    }
+
+    .linha-dupla {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .botao-concluir {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .acoes {
+        gap: 4px;
+    }
+}
